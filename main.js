@@ -255,35 +255,12 @@ ipcMain.handle('list-window-apps', () => new Promise((resolve) => {
   });
 }));
 
-// "Open Souty with an app": Souty starts with Windows, hidden in the tray, and shows its window when that app starts.
-// ponytail: polls tasklist every 3s (~30ms each); a WMI process-start event would be instant but needs admin.
-let launchWatchTimer = null;
-function isProcessRunning(exe) {
-  return new Promise((resolve) => {
-    execFile('tasklist', ['/fi', `imagename eq ${exe}`, '/fo', 'csv', '/nh'], { windowsHide: true }, (err, out) => {
-      resolve(!err && out.toLowerCase().includes(`"${exe.toLowerCase()}"`));
-    });
-  });
-}
-
+// "Open Souty with an app": Souty starts with Windows and stays in the tray, so Ctrl+Space is ready when that app opens.
+// It never pops its window: the app the user opened stays in front.
 function applyLaunchWithApp() {
   const exe = readSettings().launchWithApp;
-  clearInterval(launchWatchTimer);
-  launchWatchTimer = null;
   // Packaged only: in dev this would register electron.exe to run at login
   if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!exe });
-  if (!exe) return;
-  // The app being open already when this starts doesn't count as "it just opened"
-  let wasRunning = true;
-  isProcessRunning(exe).then((running) => { wasRunning = running; });
-  launchWatchTimer = setInterval(async () => {
-    const running = await isProcessRunning(exe);
-    if (running && !wasRunning && mainWindow && !mainWindow.isVisible()) {
-      console.log(`[LAUNCH-WITH] ${exe} started, showing Souty`);
-      mainWindow.showInactive(); // visible, but the app the user just opened keeps the keyboard
-    }
-    wasRunning = running;
-  }, 3000);
 }
 
 function setMode(mode) {
