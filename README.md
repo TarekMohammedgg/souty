@@ -37,7 +37,7 @@ Press **`Ctrl + Space`** from anywhere on Windows — a floating pill appears, y
 | **High-quality audio** | 16 kHz mono PCM WAV — no WebM compression, best input for AI transcription |
 | **Microphone choice** | Pick your headset mic in settings; falls back to the Windows default if it's unplugged |
 | **Clean transcripts** | Hesitation sounds ("ااا", "امم", "uh") and a stuttered "الـ الـ" are removed from the text |
-| **Open with an app** | Optional: Souty starts with Windows and stays in the tray (no window) so it is ready when you use a chosen app (e.g. T3 Code) |
+| **Open with an app** | Optional, off by default: when a chosen app (e.g. T3 Code) opens, Souty starts with it in the tray (no window), even if Souty was closed |
 
 ---
 

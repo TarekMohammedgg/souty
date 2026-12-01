@@ -255,12 +255,16 @@ ipcMain.handle('list-window-apps', () => new Promise((resolve) => {
   });
 }));
 
-// "Open Souty with an app": Souty starts with Windows and stays in the tray, so Ctrl+Space is ready when that app opens.
-// It never pops its window: the app the user opened stays in front.
+// "Open Souty with an app": a tiny watcher (win-helper.exe watch) runs from login and starts Souty, in the tray,
+// whenever that app starts, even if Souty was quit. It exits by itself once the setting is cleared.
 function applyLaunchWithApp() {
-  const exe = readSettings().launchWithApp;
-  // Packaged only: in dev this would register electron.exe to run at login
-  if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!exe });
+  if (!app.isPackaged) return; // in dev this would register electron.exe
+  const on = !!readSettings().launchWithApp;
+  const args = ['watch', settingsPath, process.execPath];
+  app.setLoginItemSettings({ openAtLogin: false }); // Souty itself no longer starts with Windows (v1.1.x did)
+  app.setLoginItemSettings({ openAtLogin: on, name: 'SoutyLaunchWatcher', path: winHelper, args });
+  // Start it now too, so it works before the next login (a second copy exits on its own)
+  if (on) spawn(winHelper, args, { detached: true, stdio: 'ignore', windowsHide: true }).unref();
 }
 
 function setMode(mode) {
