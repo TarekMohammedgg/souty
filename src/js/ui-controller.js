@@ -322,7 +322,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const KEY_PATTERN = /^(sk-or-|AIza|AQ\.)/;
 
   const AVAILABLE_MODELS = [
-    { id: 'google/gemini-2.5-flash', name: 'Gemini 2.5 Flash', providers: ['google', 'openrouter'] },
     { id: 'google/gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', providers: ['google', 'openrouter'] },
     { id: 'microsoft/mai-transcribe-2', name: 'MAI-Transcribe 2', providers: ['openrouter'] }
   ];
@@ -341,7 +340,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const targetProvider = prov.className === 'google' ? 'google' : 'openrouter';
     const currentSelection = preferredModel !== undefined ? preferredModel : selectModel.value;
 
-    const filteredModels = AVAILABLE_MODELS.filter(m => m.providers.includes(targetProvider));
+    const supported = AVAILABLE_MODELS.filter(m => m.providers.includes(targetProvider));
+    // Hide models the provider has removed (main process checks); keep the full list if that would leave nothing
+    const available = supported.filter(m => !(currentSettings.unavailableModels || []).includes(m.id));
+    const filteredModels = available.length ? available : supported;
 
     selectModel.innerHTML = '';
     filteredModels.forEach(m => {

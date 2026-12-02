@@ -29,7 +29,8 @@ Press **`Ctrl + Space`** from anywhere on Windows — a floating pill appears, y
 | **Floating pill overlay** | Non-intrusive transparent pill at the bottom of the screen with live audio waveform |
 | **Auto-paste** | Text is pasted directly into the window that had focus before recording — no manual Ctrl+V needed |
 | **Egyptian Arabic + English** | Handles Arabic dialect mixed with English terms in the same sentence (`بدي أعمل deploy للـ backend`) |
-| **Multiple models** | Gemini 2.5 Flash, Gemini 3.1 Flash-Lite, or MAI-Transcribe 2 (speech-to-text only, via OpenRouter) |
+| **Multiple models** | Gemini 3.1 Flash-Lite or MAI-Transcribe 2 (speech-to-text only, via OpenRouter) |
+| **Retired models handled** | If a provider removes a model, Souty switches to the next one mid-recording (your text isn't lost), hides it from settings, and tells you |
 | **Translate mode** | Speak Arabic, receive polished English (or any target language) |
 | **Key fallback** | Bank backup API keys; a quota or auth error on one key automatically tries the next |
 | **System tray** | Starts in the tray (no window) so `Ctrl + Space` is ready; click the tray icon to open Souty, right-click to switch modes or start recording |
@@ -140,7 +141,7 @@ Settings are stored in `%APPDATA%\souty-audio-transcriber\settings.json`. API ke
 |---------|---------|-------------|
 | `apiKey` | _(empty)_ | Primary OpenRouter or Google AI Studio key |
 | `bankedKeys` | `[]` | Backup API keys tried in sequence when primary key hits limits |
-| `model` | `google/gemini-2.5-flash` | `google/gemini-2.5-flash`, `google/gemini-3.1-flash-lite`, or `microsoft/mai-transcribe-2` |
+| `model` | `google/gemini-3.1-flash-lite` | `google/gemini-3.1-flash-lite` or `microsoft/mai-transcribe-2` |
 | `mode` | `default` | `default` (transcribe) or `translate` |
 | `targetLanguage` | `English` | Language for Translate mode output |
 | `autoCopy` | `true` | Copy result to clipboard in addition to auto-paste |
